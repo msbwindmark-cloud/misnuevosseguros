@@ -42,6 +42,46 @@ class SinistroListView(ListView):
 class SinistroCreateView(View):
     template_name = 'siniestros/form.html'
 
+    # Todos son obligatorios al crear excepto la sección Paiement y los documentos,
+    # que se validan por separado (debe haber al menos uno).
+    CAMPOS_OBLIGATORIOS = [
+        ('code_sinistre', 'Code Sinistre'),
+        ('ref_sinistre', 'Réf Sinistre'),
+        ('date_operation', 'Date Opération'),
+        ('date_sinistre', 'Date Sinistre'),
+        ('date_reception', 'Date Réception'),
+        ('police', 'Police'),
+        ('assure', 'Assuré'),
+        ('categorie_assurance', 'Catégorie'),
+        ('reference_assurance', 'Réf. Assurance'),
+        ('benificiaire', 'Bénéficiaire'),
+        ('reference_assistance', 'Réf. Assistance'),
+        ('nom_formule', 'Formule'),
+        ('nom_expert', 'Expert'),
+        ('reference_reglement', 'Réf. Réglement'),
+        ('document_de_base', 'Document de Base'),
+    ]
+    CAMPOS_FORM = [
+        'code_sinistre', 'ref_sinistre', 'cod_sig_correcto', 'completo',
+        'date_operation', 'date_sinistre', 'date_reception', 'police', 'assure',
+        'categorie_assurance', 'reference_assurance', 'benificiaire',
+        'reference_assistance', 'nom_formule', 'nom_expert', 'reference_reglement',
+        'document_de_base', 'montant', 'reference_payement', 'date_payement', 'id_recu',
+    ]
+
+    def _contexto(self, val, errores=None):
+        return {
+            'val': val,
+            'sugerido': val.get('code_sinistre') or '',
+            'formules': Formule.objects.all(),
+            'expertos': Experto.objects.all(),
+            'referencias_reg': ReferenceReglement.objects.all(),
+            'documentos_base': DocumentDeBase.objects.all(),
+            'tipos_doc': TipoDocumento.objects.all(),
+            'hoy': datetime.now().strftime('%Y-%m-%d'),
+            'errores': errores or [],
+        }
+
     def get(self, request):
         # Último código de siniestro para sugerencia
         ultimo = Sinistro.objects.order_by('-id').first()
@@ -62,20 +102,41 @@ class SinistroCreateView(View):
         # Por defecto, al crear: fecha de operación y de recepción = hoy
         val['date_operation'] = hoy
         val['date_reception'] = hoy
-        return render(request, self.template_name, {
-            'val': val,
-            'sugerido': sugerido,
-            'formules': Formule.objects.all(),
-            'expertos': Experto.objects.all(),
-            'referencias_reg': ReferenceReglement.objects.all(),
-            'documentos_base': DocumentDeBase.objects.all(),
-            'tipos_doc': TipoDocumento.objects.all(),
-            'hoy': hoy,
-        })
+        return render(request, self.template_name, self._contexto(val))
 
     def post(self, request):
         data = request.POST
         files = request.FILES
+
+        # --- Validación antes de crear nada (ni el siniestro ni los documentos) ---
+        faltan = [
+            etiqueta for clave, etiqueta in self.CAMPOS_OBLIGATORIOS
+            if not (data.get(clave) or '').strip()
+        ]
+
+        # Hay documentos si se marcaron reutilizados de la póliza o se subió archivo
+        # con un tipo seleccionado.
+        docs_reutilizados = data.getlist('docs_reutilizados[]')
+        tipos_doc = data.getlist('tipo_doc_siniestro[]')
+        hay_archivo = False
+        for idx, id_tipo in enumerate(tipos_doc):
+            if not id_tipo:
+                continue
+            clave_archivo = 'archivos_siniestro_0' if idx == 0 else f'archivos_siniestro_{idx}'
+            if files.getlist(clave_archivo):
+                hay_archivo = True
+                break
+
+        if faltan or not (docs_reutilizados or hay_archivo):
+            val = {clave: data.get(clave, '') for clave in self.CAMPOS_FORM}
+            val['completo'] = '1' if data.get('completo') == '1' else ''
+            errores = []
+            if faltan:
+                errores.append('Faltan campos obligatorios: ' + ', '.join(faltan) + '.')
+            if not (docs_reutilizados or hay_archivo):
+                errores.append('Debe asociar al menos un documento: marque uno de la póliza o suba un archivo.')
+            messages.error(request, 'No se guardó el siniestro. Revise los campos marcados con *.')
+            return render(request, self.template_name, self._contexto(val, errores))
 
         poliza = None
         id_recu = data.get('id_recu')
