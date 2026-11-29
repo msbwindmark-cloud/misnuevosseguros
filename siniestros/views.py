@@ -55,7 +55,6 @@ class SinistroCreateView(View):
         ('categorie_assurance', 'Catégorie'),
         ('reference_assurance', 'Réf. Assurance'),
         ('benificiaire', 'Bénéficiaire'),
-        ('reference_assistance', 'Réf. Assistance'),
         ('nom_formule', 'Formule'),
         ('nom_expert', 'Expert'),
         ('reference_reglement', 'Réf. Réglement'),

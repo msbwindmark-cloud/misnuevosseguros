@@ -30,6 +30,7 @@
                 <select class="form-select{% if errors.letype %} is-invalid{% endif %}" name="letype">
                     <option value="">Seleccioner une affaire</option>
                     <option value="Affaire nouvelle"{% if val.letype == 'Affaire nouvelle' %} selected{% endif %}>Affaire nouvelle</option>
+                    <option value="Augmentation de Capitaux"{% if val.letype == 'Augmentation de Capitaux' %} selected{% endif %}>Augmentation de Capitaux</option>
                     <option value="Renouvellement"{% if val.letype == 'Renouvellement' %} selected{% endif %}>Renouvellement</option>
                     <option value="Changement vehicule"{% if val.letype == 'Changement vehicule' %} selected{% endif %}>Changement vehicule</option>
                     <option value="Duplicata"{% if val.letype == 'Duplicata' %} selected{% endif %}>Duplicata</option>

@@ -4,6 +4,7 @@ from clientes.models import Cliente
 
 class TipoAffaire(models.TextChoices):
     AFFAIRE_NOUVELLE = 'Affaire nouvelle', 'Affaire nouvelle'
+    AUGMENTATION_CAPITAUX = 'Augmentation de Capitaux', 'Augmentation de Capitaux'
     RENOUVELLEMENT = 'Renouvellement', 'Renouvellement'
     CHANGEMENT_VEHICULE = 'Changement vehicule', 'Changement vehicule'
     DUPLICATA = 'Duplicata', 'Duplicata'
