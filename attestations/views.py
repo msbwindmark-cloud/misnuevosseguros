@@ -100,3 +100,13 @@ def attestation_delete(request):
         else:
             messages.error(request, 'No se seleccionaron registros.')
     return redirect('attestation_list')
+
+
+@staff_member_required
+def attestation_toggle(request, pk):
+    if request.method == 'POST':
+        att = get_object_or_404(Attestation, pk=pk)
+        att.seleccionado = not att.seleccionado
+        att.save(update_fields=['seleccionado'])
+        return JsonResponse({'ok': True, 'id': att.pk, 'seleccionado': att.seleccionado})
+    return JsonResponse({'ok': False, 'error': 'Método no permitido'}, status=405)

@@ -30,7 +30,14 @@
               <td><input type="checkbox" name="attestation_ids" value="{{ a.id }}" class="row-checkbox"></td>
               <td>{{ a.id_type_attestation }}</td>
               <td>{{ a.numero_attestation }}</td>
-              <td>{% if a.seleccionado %}<span class="badge bg-success">Sí</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+              <td>
+                <button type="button"
+                        class="btn btn-sm toggle-activo {% if a.seleccionado %}btn-success{% else %}btn-secondary{% endif %}"
+                        data-url="{% url 'attestation_toggle' a.id %}"
+                        title="Clic para activar/desactivar">
+                  {% if a.seleccionado %}Sí{% else %}No{% endif %}
+                </button>
+              </td>
               <td>{{ a.creado_el|date:"d/m/Y" }}</td>
               <td>
                 <a href="{% url 'attestation_update' a.id %}" class="btn btn-warning btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
@@ -63,7 +70,7 @@
 <script>
 $(document).ready(function() {
     var tabla = $('#attestationsTable').DataTable({
-        language: { url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/fr-fr.json' },
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/fr-FR.json' },
         pageLength: 5,
         order: [[4, 'desc']],
         columnDefs: [{ orderable: false, targets: [0,5] }],
@@ -100,6 +107,35 @@ $(document).ready(function() {
             if (result.isConfirmed) {
                 $('#bulkDeleteIds').val(seleccionados.join(','));
                 $('#bulkDeleteForm').submit();
+            }
+        });
+    });
+
+    // Toggle activo/desactivo por AJAX (sin entrar en el detalle)
+    $('#attestationsTable').on('click', '.toggle-activo', function() {
+        var btn = $(this);
+        var url = btn.data('url');
+        btn.prop('disabled', true);
+        $.ajax({
+            url: url,
+            type: 'POST',
+            headers: { 'X-CSRFToken': $('input[name="csrfmiddlewaretoken"]').val() },
+            success: function(res) {
+                if (res.ok) {
+                    if (res.seleccionado) {
+                        btn.removeClass('btn-secondary').addClass('btn-success').text('Sí');
+                    } else {
+                        btn.removeClass('btn-success').addClass('btn-secondary').text('No');
+                    }
+                } else {
+                    Swal.fire('Error', res.error || 'No se pudo cambiar', 'error');
+                }
+            },
+            error: function() {
+                Swal.fire('Error', 'No se pudo cambiar el estado', 'error');
+            },
+            complete: function() {
+                btn.prop('disabled', false);
             }
         });
     });
