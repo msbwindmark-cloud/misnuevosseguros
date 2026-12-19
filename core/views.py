@@ -403,15 +403,21 @@ def check_expiring_ajax(request):
 def backup_view(request):
     from datetime import datetime
     from pathlib import Path
+    import gzip
+    import os
     import subprocess
     import shutil
     from django.core.mail import EmailMessage
     from decouple import config
 
-    backup_dir = Path('C:/copieSec')
+    backup_dir = Path(config(
+        'BACKUP_DIR',
+        default='C:/copieSec' if os.name == 'nt' else str(Path.home() / 'backups')
+    ))
     backup_dir.mkdir(parents=True, exist_ok=True)
+    keep = config('BACKUP_KEEP', default=3, cast=int)
 
-    context = {}
+    context = {'backup_dir': str(backup_dir), 'backup_keep': keep}
     log_path = backup_dir / 'log.txt'
     if log_path.exists():
         context['log_lines'] = log_path.read_text(encoding='utf-8').splitlines()[-20:]
@@ -422,21 +428,25 @@ def backup_view(request):
         db_path = Path(settings.BASE_DIR) / 'db.sqlite3'
 
         if action == 'backup':
-            sql_path = backup_dir / f'db-backup-{fecha}.sql'
+            gz_path = backup_dir / f'db-backup-{fecha}.sql.gz'
             try:
                 result = subprocess.run(
                     ['sqlite3', str(db_path), '.dump'],
                     capture_output=True, text=True, check=True
                 )
-                sql_path.write_text(result.stdout, encoding='utf-8')
+                with gzip.open(gz_path, 'wt', encoding='utf-8') as f:
+                    f.write(result.stdout)
+                backup_path = gz_path
             except (subprocess.CalledProcessError, FileNotFoundError):
-                sql_path = backup_dir / f'db-backup-{fecha}.sqlite3'
-                shutil.copy2(db_path, sql_path)
+                gz_path = backup_dir / f'db-backup-{fecha}.sqlite3.gz'
+                with open(db_path, 'rb') as f_in, gzip.open(gz_path, 'wb') as f_out:
+                    shutil.copyfileobj(f_in, f_out)
+                backup_path = gz_path
 
-            context['backup_file'] = sql_path.name
+            context['backup_file'] = backup_path.name
             with open(log_path, 'a', encoding='utf-8') as f:
-                f.write(f'Backup creado: {fecha} - {sql_path.name}\n')
-            messages.success(request, f'Copia de seguridad creada: {sql_path.name}')
+                f.write(f'Backup creado: {fecha} - {backup_path.name}\n')
+            messages.success(request, f'Copia de seguridad creada: {backup_path.name}')
 
             # Auto-enviar por email como en el PHP original
             emails = config('BACKUP_EMAILS', default='')
@@ -447,7 +457,8 @@ def backup_view(request):
                     f'Adjunto copia de seguridad.\nFecha: {fecha}',
                     settings.DEFAULT_FROM_EMAIL, to_list
                 )
-                msg.attach(sql_path.name, sql_path.read_bytes(), 'application/sql')
+                mimetype = 'application/gzip' if backup_path.name.endswith('.gz') else 'application/sql'
+                msg.attach(backup_path.name, backup_path.read_bytes(), mimetype)
                 try:
                     msg.send()
                     messages.success(request, 'Email enviado correctamente')
@@ -462,6 +473,22 @@ def backup_view(request):
                 with open(log_path, 'a', encoding='utf-8') as f:
                     f.write(f'No hay emails configurados {fecha}\n')
 
+            # Rotación: conservar solo los últimos N backups
+            backup_files = sorted(
+                [p for p in backup_dir.glob('db-backup-*') if p.is_file() and p.name != 'log.txt']
+            )
+            to_delete = backup_files if keep <= 0 else (backup_files[:-keep] if len(backup_files) > keep else [])
+            for old in to_delete:
+                try:
+                    old.unlink()
+                    with open(log_path, 'a', encoding='utf-8') as f:
+                        f.write(f'Backup antiguo eliminado: {old.name}\n')
+                except Exception:
+                    pass
+
+        # Refrescar log tras las operaciones
+        if log_path.exists():
+            context['log_lines'] = log_path.read_text(encoding='utf-8').splitlines()[-20:]
         return render(request, 'core/backup.html', context)
 
     return render(request, 'core/backup.html', context)
