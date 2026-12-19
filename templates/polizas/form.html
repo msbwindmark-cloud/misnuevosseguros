@@ -472,7 +472,9 @@ $("#type_attestation_modal").on("input", function() {
     });
 });
 function seleccionarAttestation(id, type, numero) {
-    document.getElementById('id_attestation').value = type + ' - ' + numero;
+    // Solo el número (igual que PHP/auto-relleno), para que al guardar se marque como consumida.
+    document.getElementById('id_attestation').value = numero;
+    document.getElementById('numero_attestation_modal').value = numero;
     bootstrap.Modal.getInstance(document.getElementById('modalConsulterAttestation')).hide();
 }
 
