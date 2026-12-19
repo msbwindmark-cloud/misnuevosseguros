@@ -161,6 +161,7 @@ Proyecto SIS{% endblock %} {% block content %}
             <th>Fecha</th>
             <th>Tipo</th>
             <th>Póliza</th>
+            <th>Atestación</th>
             <th>Matrícula</th>
             <th>Asegurado</th>
             <th>Total</th>
@@ -348,6 +349,7 @@ Proyecto SIS{% endblock %} {% block content %}
       { data: "fecha_hoy" },
       { data: "letype" },
       { data: "police" },
+      { data: "attestation" },
       { data: "matricule" },
       { data: "assure" },
       { data: "totale" },
@@ -359,7 +361,7 @@ Proyecto SIS{% endblock %} {% block content %}
     ordering: true,
     order: [[1, "desc"]],
     columnDefs: [
-      { orderable: false, targets: [0, 9] },
+      { orderable: false, targets: [0, 10] },
       {
         targets: 1,
         render: function (data, type) {
