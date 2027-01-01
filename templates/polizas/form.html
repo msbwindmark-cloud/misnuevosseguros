@@ -26,8 +26,8 @@
             <div class="col-md-3"><label>Reçu nº:</label><input type="text" class="form-control" name="recu" value="{{ val.recu }}" readonly></div>
             <div class="col-md-3"><label>Date:</label><input type="date" class="form-control" name="fecha_hoy" value="{{ val.fecha_hoy }}"></div>
             <div class="col-md-6">
-                <label>Type d'affaire:</label>
-                <select class="form-select{% if errors.letype %} is-invalid{% endif %}" name="letype">
+                <label>Type d'affaire:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label>
+                <select class="form-select{% if errors.letype %} is-invalid{% endif %}" name="letype" {% if not editing %}required{% endif %}>
                     <option value="">Seleccioner une affaire</option>
                     <option value="Affaire nouvelle"{% if val.letype == 'Affaire nouvelle' %} selected{% endif %}>Affaire nouvelle</option>
                     <option value="Augmentation de Capitaux"{% if val.letype == 'Augmentation de Capitaux' %} selected{% endif %}>Augmentation de Capitaux</option>
@@ -47,8 +47,8 @@
         </div>
         <div class="row mt-3">
             <div class="col-md-3">
-                <label>Attestation:</label>
-                <input type="text" class="form-control{% if errors.attestation %} is-invalid{% endif %}" name="attestation" id="id_attestation" value="{{ val.attestation }}">
+                <label>Attestation:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label>
+                <input type="text" class="form-control{% if errors.attestation %} is-invalid{% endif %}" name="attestation" id="id_attestation" value="{{ val.attestation }}" {% if not editing %}required{% endif %}>
             </div>
             <div class="col-md-2 d-flex align-items-end">
                 <button type="button" class="btn btn-outline-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modalAjouterAttestation">
@@ -83,9 +83,9 @@
         </div>
         <div class="row mt-3">
             <div class="col-md-6">
-                <label>Nº Police:</label>
+                <label>Nº Police:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label>
                 <div class="input-group">
-                    <input type="text" class="form-control{% if errors.police %} is-invalid{% endif %}" name="police" id="id_police" value="{{ val.police }}">
+                    <input type="text" class="form-control{% if errors.police %} is-invalid{% endif %}" name="police" id="id_police" value="{{ val.police }}" {% if not editing %}required{% endif %}>
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalSelectionnerPolice">
                         <i class="fas fa-search"></i> Selectionner Police
                     </button>
@@ -93,17 +93,17 @@
             </div>
         </div>
         <div class="row mt-3">
-            <div class="col-md-4"><label>Marque:</label><input type="text" class="form-control{% if errors.marque %} is-invalid{% endif %}" name="marque" id="id_marque" value="{{ val.marque }}" oninput="autoFillDesignation()"></div>
-            <div class="col-md-4"><label>Matricule:</label><input type="text" class="form-control{% if errors.matricule %} is-invalid{% endif %}" name="matricule" id="id_matricule" value="{{ val.matricule }}" oninput="autoFillDesignation()"></div>
-            <div class="col-md-4"><label>Produit:</label><input type="text" class="form-control{% if errors.produit %} is-invalid{% endif %}" name="produit" value="{{ val.produit }}"></div>
+            <div class="col-md-4"><label>Marque:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="text" class="form-control{% if errors.marque %} is-invalid{% endif %}" name="marque" id="id_marque" value="{{ val.marque }}" oninput="autoFillDesignation()" {% if not editing %}required{% endif %}></div>
+            <div class="col-md-4"><label>Matricule:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="text" class="form-control{% if errors.matricule %} is-invalid{% endif %}" name="matricule" id="id_matricule" value="{{ val.matricule }}" oninput="autoFillDesignation()" {% if not editing %}required{% endif %}></div>
+            <div class="col-md-4"><label>Produit:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="text" class="form-control{% if errors.produit %} is-invalid{% endif %}" name="produit" value="{{ val.produit }}" {% if not editing %}required{% endif %}></div>
         </div>
         <div class="row mt-3">
             <div class="col-md-12"><label>Désignation:</label><input type="text" class="form-control" name="designation" id="id_designation" value="{{ val.designation }}" readonly></div>
         </div>
         <div class="row mt-3">
             <div class="col-md-4">
-                <label>Nom Assuré:</label>
-                <input type="text" class="form-control{% if errors.assure %} is-invalid{% endif %}" name="assure" id="id_assure" value="{{ val.assure }}">
+                <label>Nom Assuré:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label>
+                <input type="text" class="form-control{% if errors.assure %} is-invalid{% endif %}" name="assure" id="id_assure" value="{{ val.assure }}" {% if not editing %}required{% endif %}>
             </div>
             <div class="col-md-3"><label>Prénom:</label><input type="text" class="form-control" name="prenom" id="id_prenom" value="{{ val.prenom }}"></div>
             <div class="col-md-2"><label>Code Client:</label><input type="text" class="form-control" name="code_client" id="id_code_client" value="{{ val.code_client }}" readonly></div>
@@ -122,8 +122,8 @@
             <div class="col-md-4"><label>Adresse:</label><input type="text" class="form-control" name="address_client" id="id_address" value="{{ val.address_client }}"></div>
         </div>
         <div class="row mt-3">
-            <div class="col-md-3"><label>Du:</label><input type="date" class="form-control{% if errors.du %} is-invalid{% endif %}" name="du" value="{{ val.du }}"></div>
-            <div class="col-md-3"><label>Au:</label><input type="date" class="form-control{% if errors.au %} is-invalid{% endif %}" name="au" value="{{ val.au }}"></div>
+            <div class="col-md-3"><label>Du:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="date" class="form-control{% if errors.du %} is-invalid{% endif %}" name="du" value="{{ val.du }}" {% if not editing %}required{% endif %}></div>
+            <div class="col-md-3"><label>Au:{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="date" class="form-control{% if errors.au %} is-invalid{% endif %}" name="au" value="{{ val.au }}" {% if not editing %}required{% endif %}></div>
         </div>
         <hr>
         <h5>Montants</h5>
@@ -134,7 +134,7 @@
             <div class="col-md-2"><label>ACCESOIRES :</label><input type="number" step="0.01" class="form-control" name="accesoires" id="id_accesoires" value="{{ val.accesoires }}" oninput="calcTotale()"></div>
         </div>
         <div class="row mt-2">
-            <div class="col-md-2"><label>Prime totale :</label><input type="number" step="0.01" class="form-control{% if errors.totale %} is-invalid{% endif %}" name="totale" id="id_totale" value="{{ val.totale }}" oninput="calcReste()"></div>
+            <div class="col-md-2"><label>Prime totale :{% if not editing %} <span class="text-danger">*</span>{% endif %}</label><input type="number" step="0.01" class="form-control{% if errors.totale %} is-invalid{% endif %}" name="totale" id="id_totale" value="{{ val.totale }}" oninput="calcReste()" {% if not editing %}required{% endif %}></div>
             <div class="col-md-2"><label>Espece :</label><input type="number" step="0.01" class="form-control" name="espece" id="id_espece" value="{{ val.espece }}" oninput="calcReste()"></div>
             <div class="col-md-2"><label>Cheque :</label><input type="number" step="0.01" class="form-control" name="cheque" id="id_cheque" value="{{ val.cheque }}" oninput="calcReste()"></div>
             <div class="col-md-2"><label>Virement :</label><input type="number" step="0.01" class="form-control" name="virement" id="id_virement" value="{{ val.virement }}" oninput="calcReste()"></div>
@@ -185,6 +185,7 @@
         <div id="lista-docs-poliza" class="row mb-3">
             <p class="text-muted small mb-0">Sélectionnez d'abord une police pour voir ses documents.</p>
         </div>
+        <div id="docs-reutilizados-fallback"></div>
         <hr>
         <h6 class="text-muted"><i class="fas fa-plus"></i> Ajouter de nouveaux documents</h6>
         <div id="contenedor-filas-docs">
@@ -350,7 +351,16 @@ Swal.fire({
 });
 {% endif %}
 
-document.getElementById('formPoliza')?.addEventListener('submit', function() {
+document.getElementById('formPoliza')?.addEventListener('submit', function(e) {
+    if (!IS_EDITING) {
+        const tieneNuevo = Array.from(document.querySelectorAll('#contenedor-filas-docs input[type="file"]')).some(i => i.files && i.files.length > 0);
+        const tieneReutilizado = document.querySelectorAll('input[name="docs_reutilizados"]:checked').length > 0;
+        if (!tieneNuevo && !tieneReutilizado) {
+            e.preventDefault();
+            alert('Vous devez joindre au moins un document pour enregistrer la póliza.');
+            return;
+        }
+    }
     const btn = document.getElementById('enregistrerBtn');
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
@@ -361,6 +371,21 @@ let filaDocIndex = 1;
 let garantiasSeleccionadas = [];
 const EDITING_GARANTIAS = {% if editing %}{{ garantias_data_json|safe }}{% else %}[]{% endif %};
 const IS_EDITING = {% if editing %}true{% else %}false{% endif %};
+let DOCS_REUTILIZADOS_PREV = {{ docs_reutilizados_json|default:'[]'|safe }};
+
+function syncDocsReutilizadosFallback() {
+    const fallback = document.getElementById('docs-reutilizados-fallback');
+    if (!fallback) return;
+    fallback.innerHTML = '';
+    (DOCS_REUTILIZADOS_PREV || []).forEach(id => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'docs_reutilizados';
+        input.value = id;
+        fallback.appendChild(input);
+    });
+}
+syncDocsReutilizadosFallback();
 
 function autoFillDesignation() {
     const marque = document.getElementById('id_marque').value.trim();
@@ -670,6 +695,28 @@ function cargarDocsPoliza() {
                     '</div></div></div>';
             });
             cont.innerHTML = html;
+            // Restaurar documentos reutilizados seleccionados antes del error de validación (solo una vez).
+            const prev = new Set((DOCS_REUTILIZADOS_PREV || []).map(String));
+            if (prev.size) {
+                cont.querySelectorAll('input[name="docs_reutilizados"]').forEach(cb => {
+                    if (prev.has(String(cb.value))) {
+                        cb.checked = true;
+                        prev.delete(String(cb.value));
+                    }
+                });
+                const fallback = document.getElementById('docs-reutilizados-fallback');
+                if (fallback) {
+                    fallback.innerHTML = '';
+                    prev.forEach(id => {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'docs_reutilizados';
+                        input.value = id;
+                        fallback.appendChild(input);
+                    });
+                }
+                DOCS_REUTILIZADOS_PREV = [];
+            }
         })
         .catch(() => {
             cont.innerHTML = '<p class="text-danger small mb-0">Erreur lors du chargement des documents.</p>';

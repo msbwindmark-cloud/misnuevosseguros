@@ -174,6 +174,7 @@ class PolizaCreateView(View):
             garantias = Garantia.objects.all()
             tipos_doc = TipoDocumento.objects.all()
             tipos_attestation = TypeAttestation.objects.all()
+            docs_reutilizados = [d for d in data.getlist('docs_reutilizados') if str(d).isdigit()]
             for key, msg in errors.items():
                 messages.error(request, f'{key}: {msg}')
             return render(request, self.template_name, {
@@ -186,6 +187,7 @@ class PolizaCreateView(View):
                 'garantias_data_json': data.get('garantias_data', '[]'),
                 'errors': errors,
                 'doc_obligatorios': data.get('doc_obligatorios', ''),
+                'docs_reutilizados_json': json.dumps(docs_reutilizados),
             })
 
         def dv(key):
