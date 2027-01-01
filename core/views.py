@@ -96,7 +96,8 @@ def export_polizas_excel(request):
             Q(police__icontains=q) |
             Q(assure__icontains=q) |
             Q(matricule__icontains=q) |
-            Q(recu__icontains=q)
+            Q(recu__icontains=q) |
+            Q(attestation__icontains=q)
         )
     fecha_desde = request.GET.get('fecha_desde')
     fecha_hasta = request.GET.get('fecha_hasta')

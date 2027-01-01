@@ -40,7 +40,8 @@ class PolizaListView(ListView):
                 Q(police__icontains=q) |
                 Q(assure__icontains=q) |
                 Q(matricule__icontains=q) |
-                Q(recu__icontains=q)
+                Q(recu__icontains=q) |
+                Q(attestation__icontains=q)
             )
         fecha_desde = self.request.GET.get('fecha_desde')
         fecha_hasta = self.request.GET.get('fecha_hasta')
@@ -478,7 +479,8 @@ def poliza_datatables_data(request):
             Q(police__icontains=query_text) |
             Q(assure__icontains=query_text) |
             Q(matricule__icontains=query_text) |
-            Q(recu__icontains=query_text)
+            Q(recu__icontains=query_text) |
+            Q(attestation__icontains=query_text)
         )
 
     records_total = Poliza.objects.count()
