@@ -7,7 +7,7 @@
     <a href="{% url 'benificiario_list' %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-hand-holding-usd"></i> Enregistrer un beneficiaire</a>
     <a href="{% url 'poliza_list' %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-file-invoice"></i> Pólizas</a>
     {% if user.is_superuser %}
-    <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-cog"></i> Panel Admin</a>
+    <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener"><i class="fas fa-cog"></i> Panel Admin</a>
     {% endif %}
 </div>
 

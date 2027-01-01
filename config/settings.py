@@ -24,6 +24,11 @@ ALLOWED_HOSTS = ['misnuevosseguros.pythonanywhere.com', 'localhost', '127.0.0.1'
 
 AUTH_USER_MODEL = 'usuarios.Usuario'
 
+AUTHENTICATION_BACKENDS = [
+    'usuarios.backends.EmailOrUsernameBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

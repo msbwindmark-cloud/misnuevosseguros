@@ -54,15 +54,15 @@
         </div>
         {% if form.errors %}
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            Usuario o contraseña incorrectos.
+            Usuario/email o contraseña incorrectos.
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         {% endif %}
         <form method="post" action="{% url 'login' %}">
             {% csrf_token %}
             <div class="form-group mb-3">
-                <label for="id_username" class="form-label"><i class="fas fa-user"></i> Usuario</label>
-                <input type="text" name="username" class="form-control form-control-lg" id="id_username" required>
+                <label for="id_username" class="form-label"><i class="fas fa-user"></i> Usuario o email</label>
+                <input type="text" name="username" class="form-control form-control-lg" id="id_username" placeholder="Usuario o email" required>
             </div>
             <div class="form-group mb-4">
                 <label for="id_password" class="form-label"><i class="fas fa-lock"></i> Contraseña</label>

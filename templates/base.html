@@ -144,7 +144,7 @@
                             <li><a class="dropdown-item" href="{% url 'consulter_documents_des_clients' %}">Documentos por Cliente</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{% url 'audit_list' %}"><i class="fas fa-history me-1"></i> Auditoría</a></li>
-                            {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin Django</a></li>{% endif %}
+                            {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'admin:index' %}" target="_blank" rel="noopener">Admin Django</a></li>{% endif %}
                         </ul>
                     </li>
                 </ul>
