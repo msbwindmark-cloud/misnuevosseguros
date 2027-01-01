@@ -462,9 +462,9 @@ def poliza_datatables_data(request):
 
     col_map = {1: 'recu', 2: 'fecha_hoy', 3: 'letype', 4: 'police',
                5: 'attestation', 6: 'matricule', 7: 'assure', 8: 'totale', 9: 'reste'}
-    order_col = int(request.GET.get('order[0][column]', 1))
+    order_col = int(request.GET.get('order[0][column]', 2))
     order_dir = request.GET.get('order[0][dir]', 'desc')
-    order_field = col_map.get(order_col, 'recu')
+    order_field = col_map.get(order_col, 'fecha_hoy')
     if order_dir == 'desc':
         order_field = '-' + order_field
 
