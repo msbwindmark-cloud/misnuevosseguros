@@ -16,6 +16,22 @@ class AttestationListView(ListView):
     context_object_name = 'attestations'
     paginate_by = 100
 
+    def get_queryset(self):
+        qs = super().get_queryset().select_related('id_type_attestation')
+        q = (self.request.GET.get('q') or '').strip()
+        if q:
+            from django.db.models import Q
+            qs = qs.filter(
+                Q(numero_attestation__icontains=q) |
+                Q(id_type_attestation__type_attestation__icontains=q)
+            )
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['q'] = (self.request.GET.get('q') or '').strip()
+        return ctx
+
 
 @method_decorator(staff_member_required, name='dispatch')
 class AttestationUpdateView(UpdateView):
