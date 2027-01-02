@@ -165,9 +165,6 @@ Proyecto SIS{% endblock %} {% block content %}
             <th>Matrícula</th>
             <th>Asegurado</th>
             <th>Prime Nette</th>
-            <th>Taxes</th>
-            <th>T.P</th>
-            <th>Accesoires</th>
             <th>Total</th>
             <th>Espece</th>
             <th>Cheque</th>
@@ -360,9 +357,6 @@ Proyecto SIS{% endblock %} {% block content %}
       { data: "matricule" },
       { data: "assure" },
       { data: "prime_net" },
-      { data: "taxes" },
-      { data: "tp" },
-      { data: "accesoires" },
       { data: "totale" },
       { data: "espece" },
       { data: "cheque" },
@@ -375,7 +369,7 @@ Proyecto SIS{% endblock %} {% block content %}
     ordering: true,
     order: [[2, "desc"]],
     columnDefs: [
-      { orderable: false, targets: [0, 17] },
+      { orderable: false, targets: [0, 14] },
       {
         targets: 1,
         render: function (data, type) {

@@ -463,8 +463,7 @@ def poliza_datatables_data(request):
 
     col_map = {1: 'recu', 2: 'fecha_hoy', 3: 'letype', 4: 'police',
                5: 'attestation', 6: 'matricule', 7: 'assure',
-               8: 'prime_net', 9: 'taxes', 10: 'tp', 11: 'accesoires',
-               12: 'totale', 13: 'espece', 14: 'cheque', 15: 'virement', 16: 'reste'}
+               8: 'prime_net', 9: 'totale', 10: 'espece', 11: 'cheque', 12: 'virement', 13: 'reste'}
     order_col = int(request.GET.get('order[0][column]', 2))
     order_dir = request.GET.get('order[0][dir]', 'desc')
     order_field = col_map.get(order_col, 'fecha_hoy')
@@ -544,9 +543,6 @@ def poliza_datatables_data(request):
             'matricule': p.matricule or '',
             'assure': str(p.assure or ''),
             'prime_net': str(p.prime_net or 0),
-            'taxes': str(p.taxes or 0),
-            'tp': str(p.tp or 0),
-            'accesoires': str(p.accesoires or 0),
             'totale': str(p.totale or 0),
             'espece': str(p.espece or 0),
             'cheque': str(p.cheque or 0),
