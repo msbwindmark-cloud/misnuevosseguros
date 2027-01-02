@@ -41,7 +41,7 @@
                                 <td>
                                     <div class="d-flex gap-1">
                                         {% if d.archivo %}
-                                        <a href="{{ d.archivo.url }}" class="btn btn-sm btn-outline-primary" target="_blank" title="Ver"><i class="fas fa-eye"></i></a>
+                                        <a href="{% url 'descargar_documento' d.id %}?inline=1" class="btn btn-sm btn-outline-primary" target="_blank" title="Ver"><i class="fas fa-eye"></i></a>
                                         {% endif %}
                                         <a href="{% url 'descargar_documento' d.id %}" class="btn btn-sm btn-success" title="Descargar"><i class="fas fa-download"></i> Descargar</a>
                                     </div>

@@ -117,17 +117,18 @@ def _resolver_documento_legacy(nombre):
 @staff_member_required
 def descargar_documento(request, pk):
     doc = get_object_or_404(DocumentoUsuario, pk=pk)
+    as_attachment = request.GET.get('inline') != '1'
 
     if doc.archivo:
         ruta = doc.archivo.path
         if os.path.isfile(ruta):
-            response = FileResponse(open(ruta, 'rb'), as_attachment=True,
+            response = FileResponse(open(ruta, 'rb'), as_attachment=as_attachment,
                                     filename=os.path.basename(ruta))
             return response
 
     ruta = _resolver_documento_legacy(doc.nombre_documento_usuario)
     if ruta:
-        response = FileResponse(open(ruta, 'rb'), as_attachment=True,
+        response = FileResponse(open(ruta, 'rb'), as_attachment=as_attachment,
                                 filename=os.path.basename(ruta))
         return response
 
