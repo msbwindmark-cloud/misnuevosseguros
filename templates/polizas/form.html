@@ -353,12 +353,16 @@ Swal.fire({
 
 document.getElementById('formPoliza')?.addEventListener('submit', function(e) {
     if (!IS_EDITING) {
-        const tieneNuevo = Array.from(document.querySelectorAll('#contenedor-filas-docs input[type="file"]')).some(i => i.files && i.files.length > 0);
-        const tieneReutilizado = document.querySelectorAll('input[name="docs_reutilizados"]:checked').length > 0;
-        if (!tieneNuevo && !tieneReutilizado) {
-            e.preventDefault();
-            alert('Vous devez joindre au moins un document pour enregistrer la póliza.');
-            return;
+        const docsOpcionales = document.getElementById('docObligatorios');
+        const docsSonOpcionales = docsOpcionales ? docsOpcionales.checked : false;
+        if (!docsSonOpcionales) {
+            const tieneNuevo = Array.from(document.querySelectorAll('#contenedor-filas-docs input[type="file"]')).some(i => i.files && i.files.length > 0);
+            const tieneReutilizado = document.querySelectorAll('input[name="docs_reutilizados"]:checked').length > 0;
+            if (!tieneNuevo && !tieneReutilizado) {
+                e.preventDefault();
+                alert('Vous devez joindre au moins un document pour enregistrer la póliza.');
+                return;
+            }
         }
     }
     const btn = document.getElementById('enregistrerBtn');
